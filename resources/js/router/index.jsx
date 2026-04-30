@@ -6,6 +6,9 @@ import PatientFormView from '../../views/patient/PatientFromView'
 import PatientDetailView from '../../views/patient/PatientDetailView'
 import QueueView from '../../views/queue/QueueView'
 import ProtectedRoute from '../../js/components/layout/ProtectedRoute'
+import Navbar from '../components/layout/Navbar'
+import Sidebar from '../components/layout/SideBar'
+import { Outlet } from 'react-router-dom'
 
 export const router = createBrowserRouter([
     { path: '/login', element: <LoginView /> },

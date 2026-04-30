@@ -62,18 +62,19 @@ export function useAuthViewModel() {
     const can = useCallback((action) => {
         const role = user?.role
         const permissions = {
-            // Pasien
-            'patient.view': ['admin', 'petugas'],
-            'patient.create': ['admin', 'petugas'],
-            'patient.edit': ['admin', 'petugas'],
+
+            'patient.view': ['admin', 'office'],
+            'patient.create': ['admin', 'office'],
+            'patient.edit': ['admin', 'officer'],
             'patient.delete': ['admin'],
+
             'patient.restore': ['admin'],
-            // Antrian
-            'queue.view': ['admin', 'petugas', 'dokter'],
-            'queue.create': ['admin', 'petugas'],
-            'queue.callNext': ['admin', 'petugas', 'dokter'],
-            'queue.status': ['admin', 'petugas', 'dokter'],
-            // User management
+            'queue.view': ['admin', 'officer', 'doctor'],
+            'queue.create': ['admin', 'officer'],
+
+            'queue.callNext': ['admin', 'officer', 'doctor'],
+            'queue.status': ['admin', 'officer', 'doctor'],
+
             'user.manage': ['admin'],
         }
         return permissions[action]?.includes(role) ?? false

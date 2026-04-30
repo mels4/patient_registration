@@ -1,3 +1,14 @@
+## Runnning
+
+Jalankan dengan dua perintah, karena pakai React biasa bukan inertiajs
+dimana di web gunakan localhost:8000 karena vite hanya digunakan sebagai runner frontend
+
+- project belum selesai sepenuhnya seharusnya masih diperlukan docker/system supaya ketika dibuild running secara baik bukan 2 tempat,
+- project bisa diimplementasikan dengan membedakan front-end dan backend namun bisa bisa menerapkan dengan blade default view laravel
+
+php artisan serve
+npm run dev
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

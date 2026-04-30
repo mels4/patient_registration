@@ -53,7 +53,7 @@ export default function PatientListView() {
 
             {alert && <Alert type={alert.type} message={alert.message} onClose={() => setAlert(null)} />}
 
-            {/* Filter */}
+
             <div className="flex gap-3 flex-wrap">
                 <input
                     type="text"

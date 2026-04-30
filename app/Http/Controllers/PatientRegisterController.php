@@ -118,7 +118,7 @@ class PatientRegisterController extends Controller
         if (!in_array($request->status, $allow)) {
             return response()->json([
                 'success' => false,
-                'message' => "Status gagal diubah dari {$register->status} ke {$request->status}"
+                'message' => "Status gagal"
             ], 422);
         }
         $update = ['status' => $request->status];

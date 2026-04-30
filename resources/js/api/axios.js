@@ -8,6 +8,7 @@ const api = axios.create({
     },
 })
 
+// ini riskan karena menyimpan di lokal misal pakai web, lebih baik menggukan cookie
 api.interceptors.request.use(config => {
     const token = localStorage.getItem('token')
     if (token) {

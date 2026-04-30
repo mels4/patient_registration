@@ -19,12 +19,7 @@ export default function Sidebar() {
                             `flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition
                     lg:flex-row lg:gap-3 lg:px-4 lg:py-2.5
                     text-xs lg:text-sm font-medium
-                    ${isActive
-                                ? 'text-blue-700 lg:bg-blue-50'
-                                : 'text-gray-500 hover:text-gray-800 lg:hover:bg-gray-50'
-                            }`
-                        }
-                    >
+                    ${isActive ? 'text-blue-700 lg:bg-blue-50' : 'text-gray-500 hover:text-gray-800 lg:hover:bg-gray-50'}`} >
                         <span className="text-xl lg:text-base">{item.icon}</span>
                         <span>{item.label}</span>
                     </NavLink>
