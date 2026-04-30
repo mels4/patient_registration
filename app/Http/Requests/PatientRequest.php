@@ -33,7 +33,7 @@ class PatientRequest extends FormRequest
             'address' => 'required|string',
             'phone_number' => ['required', 'string', 'max:15', 'regex:/^(\+62|62|0)[0-9]{8,12}$/'],
             'gender' => 'required|in:Men,Women',
-            'blood_type' => 'blood_type|in:A,B,O,A+,A-,B+,B-,O+,O-',
+            'blood_type' => ['nullable', 'in:A+,A-,B+,B-,AB+,AB-,O+,O-'],
             'allergies' => 'nullable|string|max:400'
         ];
     }

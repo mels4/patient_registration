@@ -27,8 +27,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('role:admin,officer,doctor')->group(function () {
         Route::get('/patient/register', [PatientRegisterController::class, 'index']);
         Route::get('/patient/register/stats', [PatientRegisterController::class, 'getSpesific']);
+        Route::post('/patient/register/next', [PatientRegisterController::class, 'callNext']);
         Route::get('/patient/register/{register}', [PatientRegisterController::class, 'getData']);
-        Route::get('/patient/register/next', [PatientRegisterController::class, 'callNext']);
         Route::put('/patient/register/{register}/status', [PatientRegisterController::class, 'updateStatus']);
 
         Route::get('/patient', [PatientController::class, 'index']);

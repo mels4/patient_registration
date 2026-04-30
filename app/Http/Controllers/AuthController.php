@@ -11,7 +11,6 @@ use Illuminate\Validation\ValidationException;
 class AuthController extends Controller
 {
     // GET api/user
-
     public function login(LoginRequest $request): JsonResponse
     {
         $user = Users::where('email', $request->email)->first();
