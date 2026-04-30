@@ -31,11 +31,11 @@ class Patients extends Model
 
     public function patientRegister(): HasMany
     {
-        return $this->hasMany(Patient_registers::class);
+        return $this->hasMany(Patient_registers::class, 'patient_id');
     }
 
     public function latestRegister(): HasOne
     {
-        return $this->hasOne(Patient_registers::class);
+        return $this->hasOne(Patient_registers::class, 'patient_id');
     }
 }

@@ -29,8 +29,12 @@ class PatientRegisterResource extends JsonResource
                 'done' => 'Selesai',
                 'cancelled' => 'Dibatalkan'
             },
+            'officer'    => $this->whenLoaded('officer', fn() => [
+                'id'   => $this->officer->id,
+                'name' => $this->officer->name,
+            ]),
             'called_at' => $this->called_at?->format('H:i'),
-            'done_at' => $this->called_at?->format('H:i'),
+            'done_at' => $this->done_at?->format('H:i'),
             'patient' => new PatientResource($this->whenLoaded('patient')),
             'created_at' => $this->created_at?->format('H:i')
         ];

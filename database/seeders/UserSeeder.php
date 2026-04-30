@@ -25,14 +25,14 @@ class UserSeeder extends Seeder
                 'name'      => 'Petugas Loket',
                 'email'     => 'petugas@klinik.id',
                 'password'  => Hash::make('password123'),
-                'role'      => 'petugas',
+                'role'      => 'officer',
                 'is_active' => true,
             ],
             [
                 'name'      => 'dr. Budi Santoso',
                 'email'     => 'dokter@klinik.id',
                 'password'  => Hash::make('password123'),
-                'role'      => 'dokter',
+                'role'      => 'doctor',
                 'is_active' => true,
             ],
         ];

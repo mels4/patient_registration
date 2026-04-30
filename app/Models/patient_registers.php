@@ -38,7 +38,7 @@ class Patient_registers extends Model
 
     public function scopeToday($query)
     {
-        return $query->wheDate('queue_date', today());
+        return $query->whereDate('queue_date', today());
     }
 
     public function scopeByPolyclinic($query, string $polyclinic)

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->unsignedSmallInteger('queue_number');
             $table->date('queue_date');
             $table->string('polyclinic', 30);
-            $table->text('problem')->nullable;
+            $table->text('problem')->nullable();
             $table->enum('status', ['waiting', 'in_progress', 'done', 'cancelled']);
             $table->foreignId('created_by')->constrained('users');
             $table->timestamp('called_at')->nullable();

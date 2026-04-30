@@ -20,8 +20,8 @@ return new class extends Migration
             $table->string('address');
             $table->string('phone_number');
             $table->enum('gender', ['Men', 'Women']);
-            $table->string('blood_type', 3);
-            $table->string('allergies');
+            $table->string('blood_type', 3)->nullable();
+            $table->string('allergies')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

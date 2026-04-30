@@ -12,7 +12,7 @@ class UserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -32,7 +32,7 @@ class UserRequest extends FormRequest
             'name' => 'required|string|min:3|max:100',
             'email' => "required|email|unique:users,email,{$userId}",
             'password' => $isEdit ? 'nullable|string|min:8' : 'required|string|min:8',
-            'role' => 'required|in:admin,officer,doctor',
+            'role' => 'nullable|in:admin,officer,doctor',
             'is_active' => 'nullable|boolean'
         ];
     }
@@ -45,7 +45,7 @@ class UserRequest extends FormRequest
             'email.unique' => 'email sudah digunakan',
             'password.required' => 'password Wajib Diisi',
             'password.min' => 'password minimal 8',
-            'role.required' => 'Nama Wajib Diisi',
+            'role.required' => 'role Wajib Diisi',
             'role.in' => 'Nama Wajib Diisi',
         ];
     }

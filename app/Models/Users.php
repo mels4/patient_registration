@@ -11,7 +11,7 @@ class Users extends Authenticatable
 {
     use HasApiTokens, Notifiable;
 
-    protected $fillable = ['email', 'email', 'password', 'role', 'is_active'];
+    protected $fillable = ['name', 'email', 'password', 'role', 'is_active'];
     protected $hidden = ['password', 'remember_token'];
 
     protected $casts = [

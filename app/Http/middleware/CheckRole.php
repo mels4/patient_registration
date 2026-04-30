@@ -12,7 +12,7 @@ class CheckRole
     {
         $user = $request->user();
 
-        if (!$user || $user->is_active) {
+        if (!$user || !$user->is_active) {
             return response()->json([
                 'success' => false,
                 'message' => 'Akun tidak ditemukan'

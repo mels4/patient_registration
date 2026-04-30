@@ -3,16 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UserRequest;
-use Illuminate\Foundation\Auth\User;
+use App\Models\Users;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Testing\Fluent\Concerns\Has;
 
 class UserController extends Controller
 {
     // GET api/user
     public function index(): JsonResponse
     {
-        $user = User::orderBy('role')->orderBy('name')->get()->map(fn($usr) => $this->formatUser($usr));
+        $user = Users::orderBy('role')->orderBy('name')->get()->map(fn($usr) => $this->formatUser($usr));
 
         return response()->json([
             'success' => true,
@@ -21,21 +22,22 @@ class UserController extends Controller
     }
 
     // Get api/user/{userid}
-    public function show(User $user): JsonResponse
+    public function show(Users $user): JsonResponse
     {
         return response()->json([
             'success' => true,
-            'date' => $this->formatUser($user)
+            'data' => $this->formatUser($user)
         ]);
     }
 
     // POST api/user
     public function add(UserRequest $request): JsonResponse
     {
-        $user = User::create([
-            ...$request->validated(),
-            'password' => Hash::make($request->password)
-        ]);
+
+        $validate = $request->validated();
+        $validate['password']  = Hash::make($validate['password']);
+
+        $user = Users::create($validate);
 
         return response()->json([
             'sucess' => true,
@@ -44,7 +46,7 @@ class UserController extends Controller
         ]);
     }
 
-    public function edit(UserRequest $request, User $user): JsonResponse
+    public function edit(UserRequest $request, Users $user): JsonResponse
     {
 
         $data = $request->validated();
@@ -63,24 +65,24 @@ class UserController extends Controller
         ]);
     }
 
-    // public function remove(User $user): JsonResponse
-    // {
-    //     if ($user->id === auth()->id()) {
-    //         return response()->json([
-    //             'success' => false,
-    //             'message' => 'gagal menghapus user, karena akun anda sendiri'
-    //         ]);
-    //     };
+    public function remove(Users $user): JsonResponse
+    {
+        if ($user->id === auth()->id()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'gagal menghapus user, karena akun anda sendiri'
+            ]);
+        };
 
-    //     $user->delete();
+        $user->delete();
 
-    //     return response()->json([
-    //         'success' => true,
-    //         'messgae' => 'user berhasil dihapus'
-    //     ]);
-    // }
+        return response()->json([
+            'success' => true,
+            'messgae' => 'user berhasil dihapus'
+        ]);
+    }
 
-    private function formatUser(User $user): array
+    private function formatUser(Users $user): array
     {
         return [
             'id' => $user->id,

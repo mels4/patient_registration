@@ -36,20 +36,29 @@ class AuthController extends Controller
             'success' => true,
             'message' => 'login berhasil',
             'data' => [
-                'user' => [
-                    'id' => $user->id,
-                    'name' => $user->name,
-                    'email' => $user->email,
-                    'token' => $token,
-                    'role_label' => $user->role
-                ]
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'token' => $token,
+                'role_label' => $user->role
+
             ]
         ], 200);
     }
 
-    // public function me():JsonResponse{
-
-    // }
+    public function me(): JsonResponse
+    {
+        $user = auth()->user();
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'role' => $user->role
+            ]
+        ]);
+    }
 
     public function logout(): JsonResponse
     {

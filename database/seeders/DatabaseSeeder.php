@@ -17,39 +17,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        // User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
-
-        $users = [
-            [
-                'name'      => 'Administrator',
-                'email'     => 'admin@klinik.id',
-                'password'  => Hash::make('password123'),
-                'role'      => 'admin',
-                'is_active' => true,
-            ],
-            [
-                'name'      => 'Petugas Loket',
-                'email'     => 'petugas@klinik.id',
-                'password'  => Hash::make('password123'),
-                'role'      => 'officer',
-                'is_active' => true,
-            ],
-            [
-                'name'      => 'dr. Budi Santoso',
-                'email'     => 'dokter@klinik.id',
-                'password'  => Hash::make('password123'),
-                'role'      => 'doctor',
-                'is_active' => true,
-            ],
-        ];
-
-        foreach ($users as $userData) {
-            Users::firstOrCreate(['email' => $userData['email']], $userData);
-        }
+        $this->call([UserSeeder::class]);
     }
 }
